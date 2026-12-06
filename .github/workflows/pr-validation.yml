@@ -34,6 +34,9 @@ jobs:
       - name: Test
         run: npm run test
 
+      - name: Verify standalone CLI install
+        run: bash scripts/test-cli-package.sh
+
       - name: Formatting check (changed files only)
         run: |
           set -euo pipefail

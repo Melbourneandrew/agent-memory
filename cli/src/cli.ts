@@ -49,7 +49,9 @@ export async function runCli(
 }
 
 function readPackageVersion(): string {
-  const packageJson = JSON.parse(readFileSync(resolve(__dirname, "../package.json"), "utf-8")) as {
+  const packageJson = JSON.parse(
+    readFileSync(resolve(__dirname, "../../package.json"), "utf-8")
+  ) as {
     version?: string;
   };
   return packageJson.version ?? "0.0.0";

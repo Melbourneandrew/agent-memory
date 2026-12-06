@@ -4,6 +4,17 @@ Agent Memory includes a local browser interface powered by Next.js.
 
 ## Launch
 
+Install the CLI, then build the optional UI in a separate checkout. Run these commands once before launching it.
+
+```bash
+git clone https://github.com/Melbourneandrew/agent-memory.git
+cd agent-memory
+npm ci
+npm run build
+```
+
+From that checkout, start the UI.
+
 ```bash
 agent-memory web
 ```
@@ -44,4 +55,4 @@ The command itself only requires the API key. The UI can create an assistant ID 
 
 - The server runs locally and remains active until you terminate it (for example, `Ctrl+C`).
 - If automatic browser opening fails, use the printed localhost URL manually.
-- `agent-memory web` always runs **`next start`** against a **production** build (`webui/.next/BUILD_ID`). The published npm tarball includes that output from CI; it is **not** committed to git. From a source checkout, run `npm run build` (or at least `npm run build --workspace @agent-memory/webui`) before `agent-memory web`. For day-to-day UI work, use `npm run dev --workspace @agent-memory/webui` instead.
+- `agent-memory web` always runs **`next start`** against a **production** build (`webui/.next/BUILD_ID`). The npm package omits the UI build and its dependencies. From a source checkout, run `npm run build` (or at least `npm run build --workspace @agent-memory/webui`) before `agent-memory web`. For day-to-day UI work, use `npm run dev --workspace @agent-memory/webui` instead.
