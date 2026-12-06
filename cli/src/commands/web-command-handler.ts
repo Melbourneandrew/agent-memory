@@ -88,8 +88,8 @@ async function webHandler(
   }
 
   const appDirectory = dependencies.resolveWebAppDirectory(cwd);
-  const nextBinPath = dependencies.resolveNextBinPath(cwd);
   assertWebUiBuilt(appDirectory, dependencies.fileExists);
+  const nextBinPath = dependencies.resolveNextBinPath(appDirectory);
   const url = `http://localhost:${port}`;
 
   writeStdout(`Starting Agent Memory web UI at ${url}...\n`);
@@ -155,8 +155,7 @@ function assertWebUiBuilt(appDirectory: string, fileExists: (path: string) => bo
   if (!fileExists(buildIdPath)) {
     throw new CliUsageError(
       "Web UI has no production build (missing webui/.next/BUILD_ID). " +
-        "From this repository run `npm run build` before `agent-memory web`, or use `npm run dev --workspace @agent-memory/webui` while developing the UI. " +
-        "The published npm package includes a prebuilt .next from CI; reinstall if files are missing."
+        "From this repository run `npm run build` before `agent-memory web`, or use `npm run dev --workspace @agent-memory/webui` while developing the UI."
     );
   }
 }
@@ -259,7 +258,9 @@ function resolveWebAppDirectory(cwd: string): string {
     }
   }
 
-  throw new CliUsageError("Could not locate bundled Next.js web UI assets.");
+  throw new CliUsageError(
+    "The web UI is optional. Run this command from a built agent-memory source checkout. See https://melbourneandrew.github.io/agent-memory/web-ui/"
+  );
 }
 
 function resolveNextBinPath(cwd: string): string {
@@ -268,7 +269,9 @@ function resolveNextBinPath(cwd: string): string {
       paths: [cwd, resolve(cwd, ".."), resolve(cwd, "..", "..")]
     });
   } catch {
-    throw new CliUsageError("Next.js runtime is not available. Reinstall the CLI package.");
+    throw new CliUsageError(
+      "Run npm ci in the agent-memory source checkout to install the optional web UI."
+    );
   }
 }
 

@@ -1,6 +1,6 @@
 # `@agent-memory-cli/cli` (workspace)
 
-TypeScript CLI for Agent Memory. **Publishing:** this workspace is not published on its own. The repository root package [`@melbourneandrew/agent-memory-cli`](../package.json) is the single npm release: it ships this CLI (bundled with core via esbuild), the built Next.js web UI under `webui/`, and runtime dependencies.
+The root npm package publishes this CLI and its bundled core code. The web UI is available from a source checkout.
 
 ## Package layout
 

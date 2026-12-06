@@ -284,7 +284,7 @@ agent-memory config clear --local
 agent-memory web [--port <n>]
 ```
 
-Starts the local Next.js web UI (default port `8090`) and attempts to open your default browser.
+From a [built source checkout](web-ui.md), starts the local Next.js web UI (default port `8090`) and attempts to open your default browser.
 
 This command requires a configured API key before launch. The UI can create an assistant ID later when you add your first memory.
 

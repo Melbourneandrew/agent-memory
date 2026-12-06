@@ -16,5 +16,5 @@ Commands:
   config clear [--global|--local]             Clear configuration file
   stats [--format plain|json]                 Show memory statistics
   status <operation-id> [--format plain|json] Show operation status
-  web [--port <n>]                            Launch web UI
+  web [--port <n>]                            Launch web UI from a built source checkout
 `;

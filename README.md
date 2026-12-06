@@ -24,9 +24,11 @@ agent-memory search "standups"
 agent-memory list
 ```
 
-Open the local browser UI anytime:
+To use the optional [browser UI](https://melbourneandrew.github.io/agent-memory/web-ui/), run these commands from a source checkout:
 
 ```bash
+npm ci
+npm run build
 agent-memory web
 ```
 

@@ -61,6 +61,6 @@ agent-memory search "concise summaries" --limit 5
 # 4) Inspect usage
 agent-memory stats
 
-# 5) Launch Web UI
+# 5) Launch the optional web UI from a built source checkout
 agent-memory web
 ```
